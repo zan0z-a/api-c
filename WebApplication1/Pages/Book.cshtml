@@ -1,0 +1,32 @@
+@page
+@model WebApplication1.Pages.BookModel
+
+<h2>поиск книги по айди</h2>
+
+<form>
+    <label>введите айди книги:</label>
+    <input type="number" name="id">
+    <button type="submit">найти</button>
+</form>
+
+@if (Model.FoundBook != null)
+{
+<div style="margin-top: 20px;">
+    <h3>найдена книга:</h3>
+    <p>@Model.FoundBook.Title - @Model.FoundBook.Author (@Model.FoundBook.Year)</p>
+</div>
+}
+else if (Model.WasSearch)
+{
+<p style="color: red;">книга не найдена</p>
+}
+
+<div style="margin-top: 30px;">
+    <h3>все книги:</h3>
+    @foreach (var book in Model.AllBooks)
+    {
+    <div>
+        <a href="?id=@book.Id">@book.Title</a>
+    </div>
+    }
+</div>
